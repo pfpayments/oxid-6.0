@@ -50,6 +50,7 @@ $aLang = array(
 	'pfc_postFinanceCheckout_Open' => 'Open',
 	'pfc_postFinanceCheckout_PostFinance Checkout Link' => 'PostFinance Checkout Link',
 	'pfc_postFinanceCheckout_You must agree to the terms and conditions.' => 'You must agree to the terms and conditions.',
+	'pfc_postFinanceCheckout_The payment could not be completed. Please try again or choose another payment method.' => 'The payment could not be completed. Please try again or choose another payment method.',
 	'pfc_postFinanceCheckout_Rounding Adjustment' => 'Rounding Adjustment',
 	'pfc_postFinanceCheckout_Totals mismatch, please contact merchant or use another payment method.' => 'Totals mismatch, please contact merchant or use another payment method.',
 	

@@ -59,7 +59,11 @@ class PaymentService extends AbstractService {
 			return self::$cache[$spaceId . $transactionId];
 		}
 		try {
-			$possibleMethods = $this->getTransactionService()->fetchPaymentMethods($spaceId, $transactionId, PostFinanceCheckoutModule::settings()->getIntegrationMode());
+			$service = $this->getTransactionService();
+			$integrationMode = PostFinanceCheckoutModule::settings()->getIntegrationMode();
+			$possibleMethods = ApiCallTracker::track('transaction.fetchPaymentMethods', function () use ($service, $spaceId, $transactionId, $integrationMode){
+				return $service->fetchPaymentMethods($spaceId, $transactionId, $integrationMode);
+			});
 			foreach ($possibleMethods as $paymentMethod) {
 				self::$cache[$spaceId . $transactionId][] = PostFinanceCheckoutModule::createOxidPaymentId($paymentMethod->getId());
 			}
@@ -77,7 +81,12 @@ class PaymentService extends AbstractService {
 	 * @throws \PostFinanceCheckout\Sdk\ApiException
 	 */
 	public function synchronize(){
-		$paymentMethods = $this->getConfigurationService()->search(PostFinanceCheckoutModule::settings()->getSpaceId(), $this->getQueryFilter('state', \PostFinanceCheckout\Sdk\Model\CreationEntityState::ACTIVE));
+		$service = $this->getConfigurationService();
+		$spaceId = PostFinanceCheckoutModule::settings()->getSpaceId();
+		$query = $this->getQueryFilter('state', \PostFinanceCheckout\Sdk\Model\CreationEntityState::ACTIVE);
+		$paymentMethods = ApiCallTracker::track('paymentMethodConfiguration.search', function () use ($service, $spaceId, $query){
+			return $service->search($spaceId, $query);
+		});
 
 		$paymentList = oxNew(\OxidEsales\Eshop\Application\Model\PaymentList::class);
 		/* @var $paymentList \Pfc\PostFinanceCheckout\Extend\Application\Model\PaymentList */
