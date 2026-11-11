@@ -65,8 +65,11 @@ class ModuleConfiguration extends ModuleConfiguration_parent
                 $webhookService->install(PostFinanceCheckoutModule::settings()->getSpaceId(), $newUrl);
                 if ($oldUrl !== $newUrl) {
                     PostFinanceCheckoutModule::settings()->setWebhookUrl($newUrl);
-                    PostFinanceCheckoutModule::addMessage(PostFinanceCheckoutModule::instance()->translate("Webhook URL updated successfully."));
                 }
+                // Shown on every save, so the registered url can be compared with the listeners in the
+                // portal without looking them up there.
+                PostFinanceCheckoutModule::addMessage(PostFinanceCheckoutModule::instance()->translate(
+                    "Webhook URL registered in the space: !url", true, array('!url' => $newUrl)));
             } catch (\Throwable $e) {
                 PostFinanceCheckoutModule::log(Logger::ERROR, "Unable to synchronize settings: {$e->getMessage()}.");
                 PostFinanceCheckoutModule::getUtilsView()->addErrorToDisplay($e->getMessage());

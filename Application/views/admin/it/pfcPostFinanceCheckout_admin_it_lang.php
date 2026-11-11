@@ -45,6 +45,7 @@ $aLang = array(
     'pfc_postFinanceCheckout_Settings saved successfully.' => 'Impostazioni salvate correttamente.',
     'pfc_postFinanceCheckout_Payment methods successfully synchronized.' => 'Metodi di pagamento sincronizzati con successo.',
     'pfc_postFinanceCheckout_Webhook URL updated.' => 'URL webhook aggiornato.',
+    'pfc_postFinanceCheckout_Webhook URL registered in the space: !url' => 'URL webhook registrato nello space: !url',
     //TODO remove uneeded
     
     'pfc_postFinanceCheckout_Download Invoice' => 'Scarica fattura',

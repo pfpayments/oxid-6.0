@@ -124,9 +124,11 @@ class PostFinanceCheckoutModule extends \OxidEsales\Eshop\Core\Module\Module
         die(json_encode($json));
     }
     
-    public static function getControllerUrl($controller, $action = null, $oxid = null, $utmNoOverride = null)
+    public static function getControllerUrl($controller, $action = null, $oxid = null, $utmNoOverride = null, $baseUrl = null)
     {
-    	$baseUrl = \OxidEsales\Eshop\Core\Registry::getConfig()->getShopUrl();
+    	if ($baseUrl === null) {
+    		$baseUrl = \OxidEsales\Eshop\Core\Registry::getConfig()->getShopUrl();
+    	}
     	$params = array(
     		'cl' => $controller
     	);
@@ -216,9 +218,46 @@ class PostFinanceCheckoutModule extends \OxidEsales\Eshop\Core\Module\Module
         return substr($paymentId, 7);
     }
 
+    /**
+     * Returns the url the webhook listeners of the space are registered with.
+     *
+     * The url is built from the base shop and not from the shop which happens to be active while the
+     * module configuration is saved. In a multishop installation that active shop is whichever subshop
+     * the administrator was in, so the registered url changed with every save and the webhooks ended up
+     * being delivered to an arbitrary subshop. Which shop receives them no longer matters, see
+     * AbstractOrderRelated::process(), but the registered url has to stay stable across saves, space
+     * changes and credential updates.
+     *
+     * @return string
+     */
     public function createWebhookUrl()
     {
-        return self::getControllerUrl('pfc_postFinanceCheckout_Webhook', 'notify');
+        return self::getControllerUrl('pfc_postFinanceCheckout_Webhook', 'notify', null, null,
+            self::getBaseShopUrl());
+    }
+
+    /**
+     * Returns the url of the base shop, falling back to the url of the active shop when the base shop
+     * has no url of its own in the database, e.g. in a single shop installation where the url comes
+     * from config.inc.php.
+     *
+     * @return string
+     */
+    public static function getBaseShopUrl()
+    {
+        $config = \OxidEsales\Eshop\Core\Registry::getConfig();
+        $baseShopId = $config->getBaseShopId();
+        foreach (array('sShopURL', 'sMallShopURL') as $parameter) {
+            $url = $config->getShopConfVar($parameter, $baseShopId);
+            if (!empty($url)) {
+                return self::getUtils()->checkUrlEndingSlash($url);
+            }
+        }
+        $url = $config->getConfigParam('sShopURL');
+        if (!empty($url)) {
+            return self::getUtils()->checkUrlEndingSlash($url);
+        }
+        return $config->getShopUrl();
     }
 
     public function getRequestParameter($parameter, $default = null)
