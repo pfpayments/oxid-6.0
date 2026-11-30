@@ -25,6 +25,7 @@ $aLang = array(
     'SHOP_MODULE_pfcPostFinanceCheckoutInvoiceDoc' => 'Document de facturation',
     'SHOP_MODULE_pfcPostFinanceCheckoutPackingDoc' => 'Document d\'emballage',
     'SHOP_MODULE_pfcPostFinanceCheckoutEnforceConsistency' => 'Appliquer la cohérence',
+    'SHOP_MODULE_pfcPostFinanceCheckoutGdpr' => 'Mode RGPD',
     'SHOP_MODULE_pfcPostFinanceCheckoutLogLevel' => 'Log Level',
     'SHOP_MODULE_pfcPostFinanceCheckoutLogLevel_' => ' - ',
     'SHOP_MODULE_pfcPostFinanceCheckoutLogLevel_Error' => 'Error',
@@ -41,6 +42,7 @@ $aLang = array(
     'HELP_SHOP_MODULE_pfcPostFinanceCheckoutInvoiceDoc' => 'Vous pouvez autoriser les clients à télécharger des factures dans leur espace de compte.',
     'HELP_SHOP_MODULE_pfcPostFinanceCheckoutPackingDoc' => 'Vous pouvez autoriser les clients à télécharger les bordereaux d\'expédition dans leur espace de compte.',
     'HELP_SHOP_MODULE_pfcPostFinanceCheckoutEnforceConsistency' => 'Exiger que les rubriques de la transaction correspondent à celles du bon de commande dans Magento. Il peut en résulter que les méthodes de paiement PostFinance Checkout ne sont pas disponibles pour le client dans certains cas. En retour, il est garanti que seules des données correctes sont transmises à PostFinance Checkout.',
+    'HELP_SHOP_MODULE_pfcPostFinanceCheckoutGdpr' => 'Lorsque cette option est activée, les données du client ne sont pas partagées avec la plateforme PostFinance Checkout lors de la récupération des méthodes de paiement disponibles. Par conséquent, la boutique peut afficher des méthodes de paiement que le client ne peut pas sélectionner, car elles ne sont pas disponibles pour ce client sur la plateforme PostFinance Checkout.',
     
     'pfc_postFinanceCheckout_Settings saved successfully.' => 'Paramètres enregistrés avec succès.',
     'pfc_postFinanceCheckout_Payment methods successfully synchronized.' => 'Modes de paiement synchronisés avec succès.',

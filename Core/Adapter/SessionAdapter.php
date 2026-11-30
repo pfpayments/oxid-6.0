@@ -29,6 +29,7 @@ class SessionAdapter implements ITransactionServiceAdapter {
 	private $session = null;
 	private $basketAdapter = null;
 	private $addressAdapter = null;
+	private $includePersonalData = true;
 
 	/**
 	 * SessionAdapter constructor.
@@ -36,9 +37,11 @@ class SessionAdapter implements ITransactionServiceAdapter {
 	 * Checks if user is logged in and basket is present as well, and throws an exception if either is not present.
 	 *
 	 * @param \OxidEsales\Eshop\Core\Session $session
+	 * @param bool $includePersonalData False in GDPR mode while the transaction is pending: no customer id,
+	 *        email, name, address, phone, gender or birthdate is sent, only the billing and shipping country.
 	 * @throws \Exception
 	 */
-	public function __construct(\OxidEsales\Eshop\Core\Session $session){
+	public function __construct(\OxidEsales\Eshop\Core\Session $session, $includePersonalData = true){
 		if (!$session->getUser() || !$session->getBasket()) {
 			throw new \Exception("User must be logged in and basket must be present.");
 		}
@@ -47,8 +50,9 @@ class SessionAdapter implements ITransactionServiceAdapter {
 		// lands back in this constructor. The checkout entry points calculate the basket before they
 		// push, see OrderController::init().
 		$this->session = $session;
+		$this->includePersonalData = (bool) $includePersonalData;
 		$this->basketAdapter = new BasketAdapter($session->getBasket());
-		$this->addressAdapter = new AddressAdapter($session->getUser()->getSelectedAddress(), $session->getUser());
+		$this->addressAdapter = new AddressAdapter($session->getUser()->getSelectedAddress(), $session->getUser(), !$this->includePersonalData);
 	}
 
 	public function getCreateData(){
@@ -111,8 +115,10 @@ class SessionAdapter implements ITransactionServiceAdapter {
 	}
 
 	private function applyAbstractTransactionData(AbstractTransactionPending $transaction){
-		$transaction->setCustomerId($this->session->getUser()->getId());
-		$transaction->setCustomerEmailAddress($this->session->getUser()->getFieldData('oxusername'));
+		if ($this->includePersonalData) {
+			$transaction->setCustomerId($this->session->getUser()->getId());
+			$transaction->setCustomerEmailAddress($this->session->getUser()->getFieldData('oxusername'));
+		}
 		/**
 		 * @noinspection PhpUndefinedFieldInspection
 		 */

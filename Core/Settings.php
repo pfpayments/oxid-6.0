@@ -53,6 +53,16 @@ class Settings {
         return $this->getSetting('EnforceConsistency');
     }
 
+    /**
+     * When enabled, no personal customer data is sent to PostFinanceCheckout while the transaction is
+     * pending, only the billing and shipping country. The full data is sent with the confirmation.
+     *
+     * @return bool
+     */
+    public function isGdprEnabled() {
+        return (bool) $this->getSetting('Gdpr');
+    }
+
     public function isEmailConfirmationActive() {
         return $this->getSetting('EmailConfirm');
     }

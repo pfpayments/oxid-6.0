@@ -26,16 +26,19 @@ class AddressAdapter implements IAddressAdapter
 {
     private $shipping = null;
     private $billing = null;
-    
+    private $countryOnly = false;
+
     /**
-     * 
+     *
      * @param \OxidEsales\Eshop\Application\Model\Address $shipping
      * @param \OxidEsales\Eshop\Application\Model\User $billing
+     * @param bool $countryOnly Only transfer the country, no personal data (GDPR mode while pending).
      */
-    public function __construct(\OxidEsales\Eshop\Core\Base $shipping = null, \OxidEsales\Eshop\Application\Model\User $billing = null)
+    public function __construct(\OxidEsales\Eshop\Core\Base $shipping = null, \OxidEsales\Eshop\Application\Model\User $billing = null, $countryOnly = false)
     {
         $this->shipping = $shipping;
         $this->billing = $billing;
+        $this->countryOnly = (bool) $countryOnly;
     }
 
     public function getShippingAddressData()
@@ -62,14 +65,17 @@ class AddressAdapter implements IAddressAdapter
     private function convertAddress(\OxidEsales\Eshop\Core\Base $address)
     {
     	$addressCreate = new AddressCreate();
-        $addressCreate->setGivenName($address->getFieldData('oxfname'));
-        $addressCreate->setFamilyName($address->getFieldData('oxlname'));
-        $addressCreate->setCity($address->getFieldData('oxcity'));
         $country = oxNew(\OxidEsales\Eshop\Application\Model\Country::class);
         /* @var $country \OxidEsales\Eshop\Application\Model\Country */
         if ($country->load($address->getFieldData('oxcountryid'))) {
             $addressCreate->setCountry($country->getFieldData('oxisoalpha2'));
         }
+        if ($this->countryOnly) {
+            return $addressCreate;
+        }
+        $addressCreate->setGivenName($address->getFieldData('oxfname'));
+        $addressCreate->setFamilyName($address->getFieldData('oxlname'));
+        $addressCreate->setCity($address->getFieldData('oxcity'));
         $addressCreate->setStreet(trim($address->getFieldData('oxstreet') . ' ' . $address->getFieldData('oxstreetnr')));
         $addressCreate->setPhoneNumber($address->getFieldData('oxfon'));
         $addressCreate->setPostalState($address->getFieldData('oxstate'));

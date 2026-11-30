@@ -29,7 +29,7 @@ $aModule = array(
         'en' => 'PFC PostFinanceCheckout Module'
     ),
     'thumbnail' => 'out/pictures/picture.png',
-    'version' => '1.0.59',
+    'version' => '1.0.60',
     'author' => 'customweb GmbH',
     'url' => 'https://www.customweb.com',
     'email' => 'info@customweb.com',
@@ -127,6 +127,12 @@ $aModule = array(
             'name' => 'pfcPostFinanceCheckoutEnforceConsistency',
             'type' => 'bool',
             'value' => true
+        ),
+        array(
+            'group' => 'pfcPostFinanceCheckoutShopSettings',
+            'name' => 'pfcPostFinanceCheckoutGdpr',
+            'type' => 'bool',
+            'value' => false
         ),
         array(
             'group' => 'pfcPostFinanceCheckoutShopSettings',

@@ -28,6 +28,7 @@ $aLang = array(
     'SHOP_MODULE_pfcPostFinanceCheckoutInvoiceDoc' => 'Rechnung',
     'SHOP_MODULE_pfcPostFinanceCheckoutPackingDoc' => 'Lieferschein',
     'SHOP_MODULE_pfcPostFinanceCheckoutEnforceConsistency' => 'Konsistenz sicherstellen',
+    'SHOP_MODULE_pfcPostFinanceCheckoutGdpr' => 'DSGVO-Modus',
     'SHOP_MODULE_pfcPostFinanceCheckoutLogLevel' => 'Log Level',
     'SHOP_MODULE_pfcPostFinanceCheckoutLogLevel_' => ' - ',
     'SHOP_MODULE_pfcPostFinanceCheckoutLogLevel_Error' => 'Error',
@@ -44,6 +45,7 @@ $aLang = array(
     'HELP_SHOP_MODULE_pfcPostFinanceCheckoutPackingDoc' => 'Sie können ihren Kunden erlauben Lieferscheine für Ihre Bestellungen im Frontend-Bereich herunterzuladen.',
     'HELP_SHOP_MODULE_pfcPostFinanceCheckoutEmailConfirm' => 'Sie können OXID Bestellbestätigungen für PostFinance Checkout Transaktionen unterbinden.',
     'HELP_SHOP_MODULE_pfcPostFinanceCheckoutEnforceConsistency' => 'Erfordere, dass die Einzelposten der Transaktion denen der Bestellung in Magento entsprechen. Dies kann dazu führen, dass die Zahlungsmethoden von PostFinance Checkout dem Kunden in bestimmten Fällen nicht zur Verfügung stehen. Im Gegenzug wird sichergestellt, dass nur korrekte Daten an PostFinance Checkout übertragen werden.',
+    'HELP_SHOP_MODULE_pfcPostFinanceCheckoutGdpr' => 'Wenn aktiviert, werden beim Abrufen der verfügbaren Zahlungsmethoden keine Kundendaten mit der PostFinance Checkout-Plattform geteilt. Daher kann der Shop Zahlungsmethoden anzeigen, die der Kunde nicht auswählen kann, da sie für diesen Kunden auf der PostFinance Checkout-Plattform nicht verfügbar sind.',
     
     'pfc_postFinanceCheckout_Settings saved successfully.' => 'Die Einstellungen wurden erfolgreich gespeichert.',
     'pfc_postFinanceCheckout_Payment methods successfully synchronized.' => 'Die Zahlarten wurden synchronisiert.',

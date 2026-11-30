@@ -598,7 +598,8 @@ class Transaction extends \OxidEsales\Eshop\Core\Model\BaseModel {
 		}
 		$this->assertPending();
 
-		$adapter = new SessionAdapter($this->getSession());
+		// In GDPR mode the personal customer data is only sent with the confirmation.
+		$adapter = new SessionAdapter($this->getSession(), $confirm || !PostFinanceCheckoutModule::settings()->isGdprEnabled());
 		$updateData = $adapter->getUpdateData($this);
 		$fingerprint = $adapter->getUpdateFingerprint($updateData);
 		// A confirm must always be sent, it is not a plain data push.
@@ -670,7 +671,8 @@ class Transaction extends \OxidEsales\Eshop\Core\Model\BaseModel {
 	 */
 	public function create(){
 		PostFinanceCheckoutModule::log(Logger::DEBUG, "Start transaction create.");
-		$adapter = new SessionAdapter($this->getSession());
+		// A new transaction is always pending, so in GDPR mode it carries no personal customer data.
+		$adapter = new SessionAdapter($this->getSession(), !PostFinanceCheckoutModule::settings()->isGdprEnabled());
 		$transaction = TransactionService::instance()->create($adapter->getCreateData());
 		$this->dbVersion = 0;
 		$this->apply($transaction);
